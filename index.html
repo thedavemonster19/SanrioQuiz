@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Which Sanrio Character Are You?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffb3d9, #ffccf2, #e6ccff, #ccddff);
+            min-height: 100vh;
+            padding: 20px;
+            color: #444;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(255, 182, 193, 0.4);
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255, 255, 255, 0.8);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .title {
+            font-size: 3em;
+            background: linear-gradient(45deg, #ff69b4, #ff1493, #ff69b4, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(255, 105, 180, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.3em;
+            color: #ff69b4;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .progress-container {
+            margin-bottom: 30px;
+            background: rgba(255, 182, 193, 0.2);
+            border-radius: 20px;
+            padding: 10px;
+        }
+        
+        .progress-bar {
+            height: 15px;
+            background: linear-gradient(90deg, #ff69b4, #ff1493, #ff69b4);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            width: 12.5%;
+        }
+        
+        .progress-text {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #ff69b4;
+        }
+        
+        .question-card {
+            background: linear-gradient(135deg, #fff0f5, #fce4ec);
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border: 3px solid rgba(255, 105, 180, 0.3);
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.2);
+        }
+        
+        .question-number {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.3);
+        }
+        
+        .question-text {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+        
+        .answers {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .answer {
+            background: linear-gradient(135deg, #ffffff, #ffebf0);
+            border: 3px solid rgba(255, 182, 193, 0.3);
+            border-radius: 20px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+        
+        .answer:hover {
+            border-color: #ff69b4;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.3);
+            background: linear-gradient(135deg, #ffebf0, #fce4ec);
+        }
+        
+        .answer.selected {
+            border-color: #ff1493;
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 20, 147, 0.4);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-prev {
+            background: linear-gradient(135deg, #ddd, #bbb);
+            color: #666;
+        }
+        
+        .btn-next, .btn-submit {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 20, 147, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .result-card {
+            display: none;
+            text-align: center;
+            background: linear-gradient(135deg, #fff0f5, #fce4ec);
+            border-radius: 30px;
+            padding: 50px;
+            border: 3px solid rgba(255, 105, 180, 0.5);
+        }
+        
+        .result-character {
+            font-size: 6em;
+            margin-bottom: 20px;
+        }
+        
+        .result-name {
+            font-size: 2.5em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff69b4, #ff1493, #ff69b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+        
+        .result-description {
+            font-size: 1.3em;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+        }
+        
+        .result-traits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .trait {
+            background: linear-gradient(135deg, #ffb3d9, #ff69b4);
+            color: white;
+            padding: 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+        }
+        
+        .trait-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .trait-value {
+            font-size: 1.2em;
+        }
+        
+        .restart-btn {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(78, 205, 196, 0.3);
+        }
+        
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(78, 205, 196, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">🌸 Which Sanrio Character Are You? 🌸</h1>
+            <p class="subtitle">Discover Your Kawaii Soul!</p>
+            <p>Answer these adorable questions to find out which beloved Sanrio character matches your personality perfectly!</p>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+            <div class="progress-text" id="progressText">Question 1 of 8</div>
+        </div>
+        
+        <div class="question-card" id="questionCard">
+            <div class="question-number" id="questionNumber">1</div>
+            <div class="question-text" id="questionText">What's your ideal way to spend a weekend?</div>
+            <div class="answers" id="answersContainer">
+                <div class="answer" onclick="selectAnswer(0)">Hosting a tea party with friends! 🫖</div>
+                <div class="answer" onclick="selectAnswer(1)">Reading quietly in a cozy corner 📚</div>
+                <div class="answer" onclick="selectAnswer(2)">Going on an adventure outdoors! 🌲</div>
+                <div class="answer" onclick="selectAnswer(3)">Dreaming and cloud-watching ☁️</div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="btn btn-prev" id="prevBtn" onclick="prevQuestion()" disabled>← Previous</button>
+                <button class="btn btn-next" id="nextBtn" onclick="nextQuestion()" disabled>Next →</button>
+            </div>
+        </div>
+        
+        <div class="result-card" id="resultCard">
+            <div class="result-character" id="resultCharacter"></div>
+            <div class="result-name" id="resultName"></div>
+            <div class="result-description" id="resultDescription"></div>
+            <div class="result-traits" id="resultTraits"></div>
+            <button class="restart-btn" onclick="restartQuiz()">Take Quiz Again! 🌟</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "What's your ideal way to spend a weekend?",
+                answers: [
+                    { text: "Hosting a tea party with friends! 🫖", points: { hellokitty: 3, mymelody: 2, cinnamoroll: 1, pompompurin: 1, kuromi: 0, badtzmaru: 0, keroppi: 1, littletwinStars: 2 } },
+                    { text: "Reading quietly in a cozy corner 📚", points: { hellokitty: 1, mymelody: 3, cinnamoroll: 2, pompompurin: 2, kuromi: 1, badtzmaru: 0, keroppi: 0, littletwinStars: 3 } },
+                    { text: "Going on an adventure outdoors! 🌲", points: { hellokitty: 0, mymelody: 1, cinnamoroll: 0, pompompurin: 1, kuromi: 2, badtzmaru: 3, keroppi: 3, littletwinStars: 1 } },
+                    { text: "Dreaming and cloud-watching ☁️", points: { hellokitty: 2, mymelody: 1, cinnamoroll: 3, pompompurin: 3, kuromi: 0, badtzmaru: 0, keroppi: 1, littletwinStars: 3 } }
+                ]
+            },
+            {
+                question: "Which color palette makes you happiest?",
+                answers: [
+                    { text: "Soft pinks and whites 🌸", points: { hellokitty: 3, mymelody: 3, cinnamoroll: 1, pompompurin: 0, kuromi: 0, badtzmaru: 0, keroppi: 0, littletwinStars: 2 } },
+                    { text: "Dreamy blues and whites ☁️", points: { hellokitty: 1, mymelody: 1, cinnamoroll: 3, pompompurin: 1, kuromi: 0, badtzmaru: 2, keroppi: 1, littletwinStars: 3 } },
+                    { text: "Warm yellows and browns 🍯", points: { hellokitty: 0, mymelody: 0, cinnamoroll: 1, pompompurin: 3, kuromi: 0, badtzmaru: 1, keroppi: 2, littletwinStars: 1 } },
+                    { text: "Bold blacks and purples 🖤", points: { hellokitty: 0, mymelody: 0, cinnamoroll: 0, pompompurin: 0, kuromi: 3, badtzmaru: 3, keroppi: 0, littletwinStars: 1 } }
+                ]
+            },
+            {
+                question: "What's your favorite type of food?",
+                answers: [
+                    { text: "Sweet treats and desserts! 🧁", points: { hellokitty: 3, mymelody: 2, cinnamoroll: 3, pompompurin: 2, kuromi: 1, badtzmaru: 0, keroppi: 1, littletwinStars: 2 } },
+                    { text: "Comfort food and home cooking 🍲", points: { hellokitty: 2, mymelody: 3, cinnamoroll: 1, pompompurin: 3, kuromi: 1, badtzmaru: 1, keroppi: 2, littletwinStars: 1 } },
+                    { text: "Fresh and healthy meals 🥗", points: { hellokitty: 1, mymelody: 1, cinnamoroll: 0, pompompurin: 1, kuromi: 0, badtzmaru: 2, keroppi: 3, littletwinStars: 2 } },
+                    { text: "Spicy and bold flavors! 🌶️", points: { hellokitty: 0, mymelody: 0, cinnamoroll: 0, pompompurin: 0, kuromi: 3, badtzmaru: 3, keroppi: 1, littletwinStars: 0 } }
+                ]
+            },
+            {
+                question: "How do you handle challenges?",
+                answers: [
+                    { text: "With grace and a positive attitude ✨", points: { hellokitty: 3, mymelody: 2, cinnamoroll: 1, pompompurin: 1, kuromi: 0, badtzmaru: 1, keroppi: 2, littletwinStars: 2 } },
+                    { text: "By being gentle but determined 🌱", points: { hellokitty: 2, mymelody: 3, cinnamoroll: 2, pompompurin: 2, kuromi: 0, badtzmaru: 0, keroppi: 1, littletwinStars: 3 } },
+                    { text: "Head-on with confidence! 💪", points: { hellokitty: 1, mymelody: 0, cinnamoroll: 0, pompompurin: 1, kuromi: 2, badtzmaru: 3, keroppi: 3, littletwinStars: 0 } },
+                    { text: "By going with the flow 🌊", points: { hellokitty: 1, mymelody: 1, cinnamoroll: 3, pompompurin: 3, kuromi: 1, badtzmaru: 1, keroppi: 2, littletwinStars: 2 } }
+                ]
+            },
+            {
+                question: "What's your ideal friend group?",
+                answers: [
+                    { text: "A big, loving family of friends! 👨‍👩‍👧‍👦", points: { hellokitty: 3, mymelody: 2, cinnamoroll: 1, pompompurin: 2, kuromi: 0, badtzmaru: 1, keroppi: 3, littletwinStars: 1 } },
+                    { text: "A few very close, loyal friends 💕", points: { hellokitty: 2, mymelody: 3, cinnamoroll: 2, pompompurin: 3, kuromi: 1, badtzmaru: 2, keroppi: 2, littletwinStars: 3 } },
+                    { text: "Adventure buddies who love excitement! 🎢", points: { hellokitty: 0, mymelody: 0, cinnamoroll: 1, pompompurin: 1, kuromi: 2, badtzmaru: 3, keroppi: 3, littletwinStars: 1 } },
+                    { text: "Fellow dreamers and artists ✨", points: { hellokitty: 1, mymelody: 1, cinnamoroll: 3, pompompurin: 1, kuromi: 2, badtzmaru: 0, keroppi: 1, littletwinStars: 3 } }
+                ]
+            },
+            {
+                question: "What's your favorite hobby?",
+                answers: [
+                    { text: "Baking and cooking for others 👩‍🍳", points: { hellokitty: 3, mymelody: 3, cinnamoroll: 2, pompompurin: 2, kuromi: 0, badtzmaru: 0, keroppi: 1, littletwinStars: 1 } },
+                    { text: "Arts and crafts projects 🎨", points: { hellokitty: 2, mymelody: 2, cinnamoroll: 1, pompompurin: 1, kuromi: 2, badtzmaru: 1, keroppi: 2, littletwinStars: 3 } },
+                    { text: "Sports and outdoor activities ⚽", points: { hellokitty: 0, mymelody: 0, cinnamoroll: 0, pompompurin: 1, kuromi: 1, badtzmaru: 3, keroppi: 3, littletwinStars: 0 } },
+                    { text: "Music and dancing 🎵", points: { hellokitty: 1, mymelody: 1, cinnamoroll: 3, pompompurin: 2, kuromi: 3, badtzmaru: 2, keroppi: 1, littletwinStars: 2 } }
+                ]
+            },
+            {
+                question: "How do you like to dress?",
+                answers: [
+                    { text: "Classic and elegant with bows! 🎀", points: { hellokitty: 3, mymelody: 2, cinnamoroll: 0, pompompurin: 0, kuromi: 1, badtzmaru: 0, keroppi: 0, littletwinStars: 2 } },
+                    { text: "Soft and cozy comfort clothes ☁️", points: { hellokitty: 1, mymelody: 3, cinnamoroll: 3, pompompurin: 3, kuromi: 0, badtzmaru: 1, keroppi: 1, littletwinStars: 2 } },
+                    { text: "Casual and ready for action! 👟", points: { hellokitty: 0, mymelody: 0, cinnamoroll: 1, pompompurin: 2, kuromi: 1, badtzmaru: 3, keroppi: 3, littletwinStars: 1 } },
+                    { text: "Unique and edgy style 🖤", points: { hellokitty: 0, mymelody: 0, cinnamoroll: 0, pompompurin: 0, kuromi: 3, badtzmaru: 2, keroppi: 0, littletwinStars: 1 } }
+                ]
+            },
+            {
+                question: "What's your dream vacation?",
+                answers: [
+                    { text: "A charming European tea tour ☕", points: { hellokitty: 3, mymelody: 2, cinnamoroll: 1, pompompurin: 1, kuromi: 0, badtzmaru: 0, keroppi: 0, littletwinStars: 2 } },
+                    { text: "A peaceful mountain retreat 🏔️", points: { hellokitty: 1, mymelody: 3, cinnamoroll: 2, pompompurin: 2, kuromi: 1, badtzmaru: 1, keroppi: 1, littletwinStars: 3 } },
+                    { text: "An exciting world adventure! 🌍", points: { hellokitty: 0, mymelody: 0, cinnamoroll: 0, pompompurin: 1, kuromi: 2, badtzmaru: 3, keroppi: 3, littletwinStars: 1 } },
+                    { text: "Stargazing in a magical place ✨", points: { hellokitty: 2, mymelody: 1, cinnamoroll: 3, pompompurin: 2, kuromi: 2, badtzmaru: 0, keroppi: 1, littletwinStars: 3 } }
+                ]
+            }
+        ];
+
+        const characters = {
+            hellokitty: {
+                name: "Hello Kitty",
+                emoji: "🎀",
+                description: "You're as sweet and lovable as Hello Kitty! You have a kind heart, love making friends, and always try to see the bright side of life. Your cheerful personality and caring nature make you a natural leader who brings people together.",
+                traits: {
+                    "Personality": "Sweet & Kind",
+                    "Energy Level": "Cheerfully High",
+                    "Social Style": "Popular & Friendly",
+                    "Best Quality": "Caring Heart"
+                }
+            },
+            mymelody: {
+                name: "My Melody",
+                emoji: "🐰",
+                description: "You're gentle and nurturing like My Melody! You have a calm, caring personality and love helping others. You enjoy quiet moments, value deep friendships, and have a natural talent for making others feel comfortable and loved.",
+                traits: {
+                    "Personality": "Gentle & Caring",
+                    "Energy Level": "Calm & Peaceful",
+                    "Social Style": "Close-knit Friends",
+                    "Best Quality": "Nurturing Spirit"
+                }
+            },
+            cinnamoroll: {
+                name: "Cinnamoroll",
+                emoji: "☁️",
+                description: "You're dreamy and imaginative like Cinnamoroll! You have a gentle soul, love to daydream, and see magic in everyday moments. Your creativity and sweet nature inspire others to believe in wonder and possibility.",
+                traits: {
+                    "Personality": "Dreamy & Creative",
+                    "Energy Level": "Soft & Gentle",
+                    "Social Style": "Quietly Charming",
+                    "Best Quality": "Pure Imagination"
+                }
+            },
+            pompompurin: {
+                name: "Pompompurin",
+                emoji: "🍮",
+                description: "You're laid-back and lovable like Pompompurin! You enjoy life's simple pleasures, are incredibly loyal to friends, and have a warm, comforting presence. You know how to relax and help others feel at ease.",
+                traits: {
+                    "Personality": "Relaxed & Loyal",
+                    "Energy Level": "Chill & Content",
+                    "Social Style": "Easygoing Friend",
+                    "Best Quality": "Comforting Presence"
+                }
+            },
+            kuromi: {
+                name: "Kuromi",
+                emoji: "😈",
+                description: "You're bold and spirited like Kuromi! You have a mischievous side but a good heart underneath. You're not afraid to be different, love expressing your unique style, and aren't scared to stand up for what you believe in.",
+                traits: {
+                    "Personality": "Bold & Mischievous",
+                    "Energy Level": "Rebelliously High",
+                    "Social Style": "Edgy & Independent",
+                    "Best Quality": "Authentic Spirit"
+                }
+            },
+            badtzmaru: {
+                name: "Badtz-Maru",
+                emoji: "🐧",
+                description: "You're confident and adventurous like Badtz-Maru! You have a cool, slightly rebellious personality and love trying new things. You're brave, outgoing, and never back down from a challenge. Others admire your fearless spirit!",
+                traits: {
+                    "Personality": "Cool & Confident",
+                    "Energy Level": "Boldly Active",
+                    "Social Style": "Popular Rebel",
+                    "Best Quality": "Fearless Spirit"
+                }
+            },
+            keroppi: {
+                name: "Keroppi",
+                emoji: "🐸",
+                description: "You're energetic and optimistic like Keroppi! You love being active, trying new adventures, and making lots of friends. Your enthusiasm is contagious, and you have a natural ability to bring fun and excitement to any situation.",
+                traits: {
+                    "Personality": "Energetic & Optimistic",
+                    "Energy Level": "Super High",
+                    "Social Style": "Life of the Party",
+                    "Best Quality": "Infectious Joy"
+                }
+            },
+            littletwinStars: {
+                name: "Little Twin Stars",
+                emoji: "⭐",
+                description: "You're magical and mystical like the Little Twin Stars! You have a dreamy, artistic soul and love exploring mysteries and wonder. You're gentle, creative, and always see the beauty in the world around you.",
+                traits: {
+                    "Personality": "Mystical & Artistic",
+                    "Energy Level": "Dreamily Peaceful",
+                    "Social Style": "Quietly Magical",
+                    "Best Quality": "Seeing Wonder"
+                }
+            }
+        };
+
+        let currentQuestion = 0;
+        let answers = {};
+        let selectedAnswer = null;
+
+        function selectAnswer(answerIndex) {
+            selectedAnswer = answerIndex;
+            
+            // Update visual selection
+            const answerElements = document.querySelectorAll('.answer');
+            answerElements.forEach((answer, i) => {
+                if (i === answerIndex) {
+                    answer.classList.add('selected');
+                } else {
+                    answer.classList.remove('selected');
+                }
+            });
+            
+            // Store the answer
+            answers[currentQuestion] = answerIndex;
+            
+            // Enable next button
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (selectedAnswer === null) return;
+            
+            if (currentQuestion === questions.length - 1) {
+                showResult();
+            } else {
+                currentQuestion++;
+                showQuestion(currentQuestion);
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion(currentQuestion);
+            }
+        }
+
+        function showQuestion(index) {
+            const question = questions[index];
+            
+            document.getElementById('questionNumber').textContent = index + 1;
+            document.getElementById('questionText').textContent = question.question;
+            
+            const answersContainer = document.getElementById('answersContainer');
+            answersContainer.innerHTML = '';
+            
+            question.answers.forEach((answer, i) => {
+                const answerDiv = document.createElement('div');
+                answerDiv.className = 'answer';
+                answerDiv.textContent = answer.text;
+                answerDiv.onclick = () => selectAnswer(i);
+                answersContainer.appendChild(answerDiv);
+            });
+            
+            // Reset selection
+            selectedAnswer = answers[currentQuestion] || null;
+            
+            // Restore previous selection if exists
+            if (selectedAnswer !== null) {
+                document.querySelectorAll('.answer')[selectedAnswer].classList.add('selected');
+            }
+            
+            // Update progress
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+            
+            // Update buttons
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            
+            const nextBtn = document.getElementById('nextBtn');
+            if (currentQuestion === questions.length - 1) {
+                nextBtn.textContent = 'Get My Result! ✨';
+                nextBtn.className = 'btn btn-submit';
+            } else {
+                nextBtn.textContent = 'Next →';
+                nextBtn.className = 'btn btn-next';
+            }
+            nextBtn.disabled = selectedAnswer === null;
+        }
+
+        function calculateResult() {
+            const scores = {};
+            
+            // Initialize scores
+            Object.keys(characters).forEach(char => {
+                scores[char] = 0;
+            });
+            
+            // Calculate total scores
+            questions.forEach((question, qIndex) => {
+                const answerIndex = answers[qIndex];
+                if (answerIndex !== undefined) {
+                    const answer = question.answers[answerIndex];
+                    Object.keys(answer.points).forEach(char => {
+                        scores[char] += answer.points[char];
+                    });
+                }
+            });
+            
+            // Find the character with the highest score
+            let maxScore = -1;
+            let resultCharacter = 'hellokitty';
+            
+            Object.keys(scores).forEach(char => {
+                if (scores[char] > maxScore) {
+                    maxScore = scores[char];
+                    resultCharacter = char;
+                }
+            });
+            
+            return resultCharacter;
+        }
+
+        function showResult() {
+            const resultCharacter = calculateResult();
+            const character = characters[resultCharacter];
+            
+            document.getElementById('questionCard').style.display = 'none';
+            document.getElementById('resultCard').style.display = 'block';
+            
+            document.getElementById('resultCharacter').textContent = character.emoji;
+            document.getElementById('resultName').textContent = character.name;
+            document.getElementById('resultDescription').textContent = character.description;
+            
+            // Display traits
+            const traitsContainer = document.getElementById('resultTraits');
+            traitsContainer.innerHTML = '';
+            
+            Object.keys(character.traits).forEach(traitKey => {
+                const traitDiv = document.createElement('div');
+                traitDiv.className = 'trait';
+                traitDiv.innerHTML = `
+                    <div class="trait-label">${traitKey}</div>
+                    <div class="trait-value">${character.traits[traitKey]}</div>
+                `;
+                traitsContainer.appendChild(traitDiv);
+            });
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            answers = {};
+            selectedAnswer = null;
+            
+            document.getElementById('questionCard').style.display = 'block';
+            document.getElementById('resultCard').style.display = 'none';
+            
+            showQuestion(0);
+        }
+    </script>
+</body>
+</html>
